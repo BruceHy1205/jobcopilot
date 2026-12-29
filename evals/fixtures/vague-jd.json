@@ -1,0 +1,37 @@
+{
+  "id": "vague-jd",
+  "scenario": "JD 写得很烂：几乎全是空话",
+  "profile": {
+    "version": 1,
+    "targetRoles": ["后端工程师"],
+    "seniority": "mid",
+    "experiences": [
+      {
+        "id": "e1",
+        "company": "北风数据",
+        "role": "后端工程师",
+        "period": { "start": "2020-01", "end": "2024-01" },
+        "originalText": "负责订单服务开发，使用 Java 和 Spring Boot，MySQL 存储，Redis 做缓存。",
+        "bullets": []
+      }
+    ],
+    "skills": [
+      { "name": "Java", "sourceRefs": ["e1"] },
+      { "name": "Spring Boot", "sourceRefs": ["e1"] },
+      { "name": "MySQL", "sourceRefs": ["e1"] }
+    ],
+    "education": [],
+    "constraints": {},
+    "confirmedFacts": [],
+    "weakSpots": []
+  },
+  "posting": {
+    "id": "job-vague",
+    "title": "优秀的工程师",
+    "company": "某创业公司",
+    "description": "我们是一家充满激情的团队，寻找志同道合的小伙伴。要求有责任心、沟通能力强、能抗压、热爱学习。加分项：有创业经历。工作内容根据项目需要安排。",
+    "requirements": [{ "text": "责任心" }],
+    "extractedAt": "2026-01-01T00:00:00Z",
+    "extractionMethod": "manual"
+  }
+}

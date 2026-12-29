@@ -1,0 +1,36 @@
+{
+  "id": "clear-mismatch",
+  "scenario": "明显不匹配：前端简历对上系统内核岗位",
+  "profile": {
+    "version": 1,
+    "targetRoles": ["前端工程师"],
+    "seniority": "junior",
+    "experiences": [
+      {
+        "id": "e1",
+        "company": "示例工作室",
+        "role": "前端开发",
+        "period": { "start": "2023-01", "end": "present" },
+        "originalText": "使用 React 和 TypeScript 开发管理后台，编写组件和样式，对接 REST 接口。",
+        "bullets": []
+      }
+    ],
+    "skills": [
+      { "name": "React", "sourceRefs": ["e1"] },
+      { "name": "TypeScript", "sourceRefs": ["e1"] }
+    ],
+    "education": [],
+    "constraints": {},
+    "confirmedFacts": [],
+    "weakSpots": []
+  },
+  "posting": {
+    "id": "job-mismatch",
+    "title": "Linux 内核工程师",
+    "company": "芯片公司",
+    "description": "负责 Linux 内核驱动开发，要求精通 C / C++、内核同步与内存管理、有网卡或存储驱动经验。",
+    "requirements": [{ "text": "Linux 内核" }, { "text": "C++" }],
+    "extractedAt": "2026-01-01T00:00:00Z",
+    "extractionMethod": "manual"
+  }
+}

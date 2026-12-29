@@ -1,0 +1,12 @@
+{
+  "id": "example-board",
+  "version": 1,
+  "urlPatterns": ["https://jobs.example.com/*"],
+  "selectors": {
+    "title": ["h1", "[itemprop=\"title\"]"],
+    "company": ["[itemprop=\"hiringOrganization\"]", ".company-name"],
+    "description": ["[itemprop=\"description\"]", "article", ".job-description"],
+    "location": ["[itemprop=\"jobLocation\"]"],
+    "salary": ["[itemprop=\"baseSalary\"]"]
+  }
+}

@@ -1,0 +1,6 @@
+# CLA Assistant allowlist. Unsigned pull requests are blocked until the author
+# signs CLA.md — this must exist before the first external contribution.
+allowlist:
+  - cursoragent
+  - dependabot[bot]
+  - github-actions[bot]

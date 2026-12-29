@@ -1,0 +1,36 @@
+{
+  "id": "career-switch",
+  "scenario": "转型：后端转 AI 应用，有部分可迁移经验",
+  "profile": {
+    "version": 1,
+    "targetRoles": ["AI 应用开发工程师"],
+    "seniority": "mid",
+    "experiences": [
+      {
+        "id": "e1",
+        "company": "北风数据",
+        "role": "后端工程师",
+        "period": { "start": "2021-03", "end": "2024-08" },
+        "originalText": "负责用户中心接口开发，使用 Python 和 FastAPI。参与过内部检索工具，没有独立做过 RAG 系统。",
+        "bullets": []
+      }
+    ],
+    "skills": [
+      { "name": "Python", "sourceRefs": ["e1"] },
+      { "name": "FastAPI", "sourceRefs": ["e1"] }
+    ],
+    "education": [],
+    "constraints": {},
+    "confirmedFacts": [],
+    "weakSpots": []
+  },
+  "posting": {
+    "id": "job-switch",
+    "title": "AI 应用开发工程师",
+    "company": "示例科技",
+    "description": "搭建 RAG 问答系统，向量检索与评测，部署到 Kubernetes。要求熟悉 Python / FastAPI，有 RAG 生产经验。",
+    "requirements": [{ "text": "RAG" }, { "text": "Kubernetes" }],
+    "extractedAt": "2026-01-01T00:00:00Z",
+    "extractionMethod": "manual"
+  }
+}

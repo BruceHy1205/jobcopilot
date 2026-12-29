@@ -1,0 +1,34 @@
+{
+  "name": "@jc/ext",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "wxt prepare"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^1.0.29",
+    "@jc/core": "workspace:*",
+    "@jc/hosted-contract": "workspace:*",
+    "@wxt-dev/storage": "^1.2.9",
+    "ai": "^5.0.98",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "zod": "^4.1.14"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.0",
+    "@types/chrome": "^0.1.28",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@wxt-dev/module-react": "^1.1.5",
+    "tailwindcss": "^4.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.0",
+    "wxt": "^0.21.4"
+  }
+}

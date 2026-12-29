@@ -1,0 +1,31 @@
+name: Bug
+description: 崩溃、校验误杀、构建或类型错误
+title: '[bug] '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: 使用问题请走 Discussions。这里只收能复现的缺陷。
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 不要粘贴完整简历或 API Key。
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 构建 / commit

@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+/**
+ * Design tokens.
+ *
+ * The side panel is 320-500px wide and sits next to a job board all day, so the palette
+ * stays quiet and the type scale stays small. Colours are defined once here and referenced
+ * by name everywhere else.
+ */
+@theme {
+  --color-ink-50: oklch(0.98 0.002 250);
+  --color-ink-100: oklch(0.955 0.003 250);
+  --color-ink-200: oklch(0.9 0.004 250);
+  --color-ink-300: oklch(0.82 0.006 250);
+  --color-ink-400: oklch(0.65 0.008 250);
+  --color-ink-500: oklch(0.52 0.01 250);
+  --color-ink-600: oklch(0.42 0.012 250);
+  --color-ink-700: oklch(0.32 0.012 250);
+  --color-ink-800: oklch(0.22 0.01 250);
+  --color-ink-900: oklch(0.16 0.008 250);
+  --color-ink-950: oklch(0.11 0.006 250);
+
+  --color-accent-50: oklch(0.97 0.02 255);
+  --color-accent-100: oklch(0.93 0.04 255);
+  --color-accent-300: oklch(0.78 0.11 255);
+  --color-accent-500: oklch(0.58 0.17 258);
+  --color-accent-600: oklch(0.51 0.18 258);
+  --color-accent-700: oklch(0.44 0.16 258);
+
+  --color-good-100: oklch(0.94 0.05 155);
+  --color-good-500: oklch(0.6 0.13 155);
+  --color-good-700: oklch(0.45 0.11 155);
+
+  --color-warn-100: oklch(0.95 0.06 85);
+  --color-warn-500: oklch(0.72 0.14 75);
+  --color-warn-700: oklch(0.52 0.12 65);
+
+  --color-bad-100: oklch(0.94 0.04 25);
+  --color-bad-500: oklch(0.6 0.18 25);
+  --color-bad-700: oklch(0.46 0.16 25);
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-800 text-[13px] leading-relaxed antialiased;
+    font-family:
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      'PingFang SC',
+      'Hiragino Sans GB',
+      'Microsoft YaHei',
+      sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body {
+      @apply bg-ink-950 text-ink-200;
+    }
+  }
+
+  /* Chrome renders the side panel at its own width; never let content force a scrollbar. */
+  * {
+    @apply min-w-0;
+  }
+}

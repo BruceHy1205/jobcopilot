@@ -1,0 +1,37 @@
+{
+  "id": "strong-match",
+  "scenario": "强匹配：简历覆盖 JD 的主要技术栈",
+  "profile": {
+    "version": 1,
+    "targetRoles": ["数据工程师"],
+    "seniority": "mid",
+    "experiences": [
+      {
+        "id": "e1",
+        "company": "北风数据",
+        "role": "数据工程师",
+        "period": { "start": "2021-03", "end": "2024-08" },
+        "originalText": "负责 Spark 离线数仓与 Airflow 调度，维护每日报表，使用 Python 编写数据质量校验。",
+        "bullets": []
+      }
+    ],
+    "skills": [
+      { "name": "Spark", "sourceRefs": ["e1"] },
+      { "name": "Airflow", "sourceRefs": ["e1"] },
+      { "name": "Python", "sourceRefs": ["e1"] }
+    ],
+    "education": [],
+    "constraints": {},
+    "confirmedFacts": [],
+    "weakSpots": []
+  },
+  "posting": {
+    "id": "job-strong",
+    "title": "数据开发工程师",
+    "company": "示例科技",
+    "description": "负责 Spark 离线任务与 Airflow 调度。要求熟悉 Python 与数据仓库建模。",
+    "requirements": [{ "text": "Spark" }, { "text": "Airflow" }],
+    "extractedAt": "2026-01-01T00:00:00Z",
+    "extractionMethod": "manual"
+  }
+}

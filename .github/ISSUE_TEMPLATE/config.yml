@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions（使用问题）
+    url: https://github.com/mumal/JobCopilot/discussions
+    about: 怎么配模型、演示模式、BYOK、构建加载 —— 不要开 Issue。

@@ -1,0 +1,24 @@
+node_modules/
+dist/
+coverage/
+*.log
+
+# WXT build output and generated types
+.output/
+.wxt/
+
+# Local environment overrides. API keys live in browser storage, never in a file,
+# but keep this here so an experiment cannot leak one by accident.
+.env
+.env.local
+
+.DS_Store
+
+# Personal resume fixtures (real name/contact/resume text) ¡ª never commit
+evals/sample-resume.json
+evals/real-resume-report.json
+evals/real-resume.test.ts
+evals/agent-resume.test.ts
+evals/emit-sample-resume.test.ts
+dist/
+

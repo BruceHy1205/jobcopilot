@@ -1,0 +1,35 @@
+name: 适配器失效
+description: 某个招聘站点提取不到 JD
+title: '[adapter] '
+labels: [adapter]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        只读当前页失败才开这个模板。不要提交登录 Cookie、个人姓名或完整内部 JD。
+        国内站点适配器不在主扩展包内，请在独立适配器仓库提。
+  - type: input
+    id: site
+    attributes:
+      label: 站点
+      placeholder: boards.greenhouse.io / jobs.lever.co / …
+    validations:
+      required: true
+  - type: input
+    id: adapter
+    attributes:
+      label: 适配器 id
+      placeholder: greenhouse / lever / indeed / ashby / generic
+  - type: dropdown
+    id: method
+    attributes:
+      label: 提取结果
+      options:
+        - adapter 成功但字段错
+        - 落到 fallback 正文
+        - too_short / 只能粘贴
+  - type: textarea
+    id: html
+    attributes:
+      label: 脱敏后的关键 DOM 片段
+      description: 去掉姓名、邮箱、token。选择器 + 一小段结构即可。

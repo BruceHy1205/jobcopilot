@@ -1,0 +1,37 @@
+{
+  "id": "long-jd",
+  "scenario": "超长 JD：大段重复福利和公司介绍，真正要求埋在中间",
+  "profile": {
+    "version": 1,
+    "targetRoles": ["平台工程师"],
+    "seniority": "senior",
+    "experiences": [
+      {
+        "id": "e1",
+        "company": "北风数据",
+        "role": "平台工程师",
+        "period": { "start": "2018-01", "end": "2025-01" },
+        "originalText": "负责内部 CI/CD 与 Kubernetes 集群，编写 Terraform，维护 GitHub Actions。处理过多次生产故障。",
+        "bullets": []
+      }
+    ],
+    "skills": [
+      { "name": "Kubernetes", "sourceRefs": ["e1"] },
+      { "name": "Terraform", "sourceRefs": ["e1"] },
+      { "name": "GitHub Actions", "sourceRefs": ["e1"] }
+    ],
+    "education": [],
+    "constraints": {},
+    "confirmedFacts": [],
+    "weakSpots": []
+  },
+  "posting": {
+    "id": "job-long",
+    "title": "平台工程师",
+    "company": "示例集团",
+    "description": "公司介绍。我们成立于 1998 年，业务覆盖多个行业。福利包括五险一金、年度旅游、免费零食、弹性工时、节日礼品。企业文化强调协作与创新。\n真正的岗位要求：维护 Kubernetes 集群，编写 Terraform，优化 CI/CD。需要能值班。\n再重复一遍福利：五险一金、补充医疗、团建、下午茶、Mac 配电脑、无限零食。我们期待你加入这个大家庭。地点面议，汇报关系未说明。",
+    "requirements": [{ "text": "Kubernetes" }, { "text": "Terraform" }],
+    "extractedAt": "2026-01-01T00:00:00Z",
+    "extractionMethod": "manual"
+  }
+}

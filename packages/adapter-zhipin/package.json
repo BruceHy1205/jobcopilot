@@ -1,0 +1,19 @@
+{
+  "name": "@jc/adapter-zhipin",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@jc/core": "workspace:*"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.13",
+    "typescript": "^5.9.3"
+  }
+}

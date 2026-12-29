@@ -1,0 +1,23 @@
+{
+  "name": "jobcopilot",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "scripts": {
+    "dev": "pnpm --filter @jc/ext dev",
+    "build": "pnpm --filter @jc/ext build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "eval": "vitest run --config vitest.eval.config.ts",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "zip": "pnpm --filter @jc/ext zip"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vitest": "^3.2.4"
+  }
+}
