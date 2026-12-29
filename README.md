@@ -68,6 +68,7 @@ pnpm zip           # Chrome 商店 / 分发用的 zip
 packages/core              纯 TypeScript：类型、实体校验、prompt、pipeline、适配器、演示 stub
 packages/adapter-zhipin    可选适配器，不是 @jc/ext 的依赖
 packages/hosted-contract   海外托管 API 的类型与路径常量（无服务端）
+packages/resume-template   A4 简历 HTML 渲染（吃 resume.json / toJsonResume 导出）
 apps/ext                   WXT + React 扩展
 evals/                     离线性质断言 + 人工评估模板
 store/chrome/              商店文案草稿

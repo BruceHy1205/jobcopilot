@@ -22,3 +22,7 @@ evals/agent-resume.test.ts
 evals/emit-sample-resume.test.ts
 dist/
 
+
+# resume-template build output
+packages/resume-template/dist/
+

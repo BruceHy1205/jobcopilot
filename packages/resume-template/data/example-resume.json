@@ -1,0 +1,58 @@
+{
+  "basics": {
+    "name": "示例姓名",
+    "label": "AI 应用开发工程师 · 5 年经验",
+    "summary": "示例简介：专注大模型应用落地与后端服务交付，仅作模板渲染样例，不含真实个人信息。",
+    "email": "demo@example.com",
+    "phone": "13800000000",
+    "location": {
+      "city": "上海"
+    }
+  },
+  "work": [
+    {
+      "name": "示例科技有限公司",
+      "position": "AI 应用开发工程师",
+      "startDate": "2023-03",
+      "endDate": "2025-12",
+      "summary": "负责大模型应用探索与落地。",
+      "projects": [
+        {
+          "name": "智能问答系统",
+          "tags": ["RAG", "LangChain", "FastAPI"],
+          "highlights": [
+            "构建知识库检索与智能问答链路",
+            "封装模型调用与业务接口，支撑前端集成"
+          ]
+        },
+        {
+          "name": "内容生成工作流",
+          "period": "2024.01 – 2024.12",
+          "tags": ["LLM", "工作流编排"],
+          "highlights": [
+            "搭建端到端内容生成工作流"
+          ]
+        }
+      ]
+    }
+  ],
+  "skillGroups": [
+    {
+      "label": "AI 应用开发",
+      "keywords": ["LLM 应用开发", "RAG 知识库", "LangChain", "FastAPI"]
+    },
+    {
+      "label": "后端开发",
+      "keywords": ["Python", "Java", "Spring Boot"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "示例大学",
+      "studyType": "本科",
+      "area": "计算机科学与技术",
+      "startDate": "2015-09",
+      "endDate": "2019-06"
+    }
+  ]
+}

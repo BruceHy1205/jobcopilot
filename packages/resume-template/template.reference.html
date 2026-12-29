@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人简历 · 极简单列</title>
+    <!-- Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ===== 全局重置 & 基础 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f2f5;
+            font-family: 'Inter', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #1e293b;
+        }
+
+        /* ===== 简历卡片容器 ===== */
+        .resume-wrapper {
+            max-width: 900px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* ===== 打印/PDF 样式 ===== */
+        @media print {
+            body {
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .resume-wrapper {
+                max-width: 100%;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .resume-content {
+                padding: 30px 36px !important;
+            }
+            .section-title {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .badge-skill {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .header-gradient {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+
+        /* ===== 顶部操作栏 ===== */
+        .toolbar {
+            background: #f8fafc;
+            padding: 16px 28px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            border-bottom: 1px solid #e9edf2;
+        }
+
+        .btn-pdf {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(30, 41, 59, 0.15);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-pdf i {
+            font-size: 1.1rem;
+        }
+
+        .btn-pdf:hover {
+            background: #0f172a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 41, 59, 0.25);
+        }
+
+        .btn-pdf:active {
+            transform: translateY(0);
+        }
+
+        /* ===== 简历主体 ===== */
+        .resume-content {
+            padding: 40px 44px 44px 44px;
+        }
+
+        /* ===== 头部 ===== */
+        .header-gradient {
+            background: linear-gradient(145deg, #f1f5f9 0%, #e9edf2 100%);
+            border-radius: 20px;
+            padding: 32px 36px;
+            margin-bottom: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .name-title h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #0f172a;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .name-title .subhead {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #475569;
+            letter-spacing: 0.2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .name-title .subhead i {
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 28px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(2px);
+            padding: 14px 24px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .contact-info a {
+            color: #1e293b;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.15s;
+            font-weight: 450;
+        }
+
+        .contact-info a i {
+            color: #475569;
+            width: 1.1rem;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .contact-info a:hover {
+            color: #2563eb;
+        }
+        .contact-info a:hover i {
+            color: #2563eb;
+        }
+
+        /* ===== 简介 ===== */
+        .profile-text {
+            background: #f8fafc;
+            padding: 18px 24px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            border-left: 4px solid #1e293b;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+
+        .profile-text i {
+            color: #475569;
+            margin-right: 6px;
+        }
+
+        /* ===== 单列布局（所有区块上下排列） ===== */
+        .single-col {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* ===== 通用区块 ===== */
+        .section {
+            background: #ffffff;
+            border-radius: 16px;
+        }
+
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #0f172a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #e9edf2;
+            padding-bottom: 8px;
+        }
+
+        .section-title i {
+            color: #1e293b;
+            font-size: 1.1rem;
+            width: 1.4rem;
+            text-align: center;
+        }
+
+        /* ===== 技能标签 ===== */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 10px;
+        }
+
+        .badge-skill {
+            background: #f1f5f9;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #0f172a;
+            border: 1px solid #e2e8f0;
+            transition: 0.1s;
+            letter-spacing: 0.2px;
+        }
+
+        /* ===== 教育 ===== */
+        .edu-item {
+            margin-bottom: 18px;
+        }
+        .edu-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .edu-item .meta {
+            font-size: 0.85rem;
+            color: #475569;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 2px;
+        }
+
+        .edu-item .meta i {
+            margin-right: 4px;
+            color: #64748b;
+            width: 1rem;
+        }
+
+        .edu-item p {
+            font-size: 0.92rem;
+            color: #334155;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+        /* ===== 经历 ===== */
+        .exp-item {
+            margin-bottom: 26px;
+        }
+        .exp-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .exp-header h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .exp-header .company {
+            font-weight: 500;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .exp-header .date {
+            font-size: 0.8rem;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-weight: 450;
+        }
+
+        .exp-desc {
+            margin-top: 6px;
+            padding-left: 4px;
+        }
+
+        .exp-desc p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+
+        .exp-desc ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 4px;
+        }
+
+        .exp-desc ul li {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #334155;
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 2px;
+        }
+
+        .exp-desc ul li::before {
+            content: "—";
+            position: absolute;
+            left: 2px;
+            color: #94a3b8;
+        }
+
+        /* ===== 语言 ===== */
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            font-size: 0.92rem;
+            border-bottom: 1px dashed #e9edf2;
+        }
+        .lang-item:last-child {
+            border-bottom: none;
+        }
+        .lang-item span:first-child {
+            font-weight: 500;
+            color: #0f172a;
+        }
+        .lang-item span:last-child {
+            color: #475569;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 600px) {
+            .header-gradient {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+                padding: 24px;
+            }
+            .contact-info {
+                border-radius: 20px;
+                padding: 14px 18px;
+                width: 100%;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+            .name-title h1 {
+                font-size: 2.2rem;
+            }
+            .resume-content {
+                padding: 24px 18px;
+            }
+            .exp-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+            .btn-pdf {
+                width: 100%;
+                justify-content: center;
+            }
+            .toolbar {
+                padding: 12px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-info {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+            .name-title h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-wrapper" id="resume-wrapper">
+
+        <!-- ===== 工具栏 ===== -->
+        <div class="toolbar no-print">
+            <button class="btn-pdf" id="exportPdfBtn">
+                <i class="fas fa-file-pdf"></i> 导出 PDF
+            </button>
+        </div>
+
+        <!-- ===== 简历内容（单列） ===== -->
+        <div class="resume-content" id="resume-content">
+
+            <!-- ===== 头部 ===== -->
+            <header class="header-gradient">
+                <div class="name-title">
+                    <h1>林 一</h1>
+                    <div class="subhead">
+                        <i class="fas fa-briefcase"></i> 全栈开发工程师 · 5年经验
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <a href="mailto:linyi@email.com"><i class="fas fa-envelope"></i> linyi@email.com</a>
+                    <a href="tel:+8613812345678"><i class="fas fa-phone-alt"></i> +86 138 1234 5678</a>
+                    <a href="#"><i class="fab fa-github"></i> github.com/linyi</a>
+                    <a href="#"><i class="fab fa-linkedin"></i> linkedin.com/in/linyi</a>
+                </div>
+            </header>
+
+            <!-- ===== 简介 ===== -->
+            <div class="profile-text">
+                <i class="fas fa-quote-left" style="opacity:0.5;"></i>
+                拥有 5 年全栈开发经验，热爱构建优雅、高性能的 Web 应用。擅长 React、Node.js 与云原生架构，善于团队协作与技术攻坚。持续关注前沿技术，追求代码质量与用户体验的平衡。
+            </div>
+
+            <!-- ===== 单列内容 ===== -->
+            <div class="single-col">
+
+                <!-- 技能 -->
+                <section class="section">
+                    <div class="section-title">
+                        <i class="fas fa-code"></i> 技术栈
+                    </div>
+                    <div class="skills-list">
+                        <span class="badge-skill">JavaScript / TypeScript</span>
+                        <span class="badge-skill">React / Next.js</span>
+                        <span class="badge-skill">Node.js (Nest.js)</span>
+                        <span class="badge-skill">Python (Flask)</span>
+                        <span class="badge-skill">Docker / K8s</span>
+                        <span class="badge-skill">MongoDB / PostgreSQL</span>
+                        <span class="badge-skill">AWS (ECS, S3)</span>
+                        <span class="badge-skill">Git / CI/CD</span>
+                        <span class="badge-skill">Tailwind CSS</span>
+                        <span class="badge-skill">GraphQL</span>
+                    </div>
+                </section>
+
+                <!-- 工作经历 -->
+                <section class="section">
+                    <div class="section-title">
+                        <i class="fas fa-briefcase"></i> 工作经历
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <h4>高级全栈开发工程师</h4>
+                            <span class="company">字节跳动 · 飞书团队</span>
+                            <span class="date">2022 – 至今</span>
+                        </div>
+                        <div class="exp-desc">
+                            <p>负责飞书文档协同模块的前后端架构升级，主导实时编辑性能优化。</p>
+                            <ul>
+                                <li>重构前端状态管理，使大文档加载速度提升 40%。</li>
+                                <li>设计并实现基于 WebSocket 的增量同步协议，降低 30% 服务器负载。</li>
+                                <li>带领 4 人小组完成微服务拆分，引入 DDD 设计模式。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <h4>全栈开发工程师</h4>
+                            <span class="company">阿里巴巴 · 新零售事业群</span>
+                            <span class="date">2020 – 2022</span>
+                        </div>
+                        <div class="exp-desc">
+                            <p>参与盒马鲜生供应链管理系统的开发与迭代，支撑日均百万级订单。</p>
+                            <ul>
+                                <li>基于 React + Ant Design 构建后台管理面板，提升运营效率 25%。</li>
+                                <li>开发 Node.js 中间层，聚合下游服务，接口响应时间缩短至 120ms。</li>
+                                <li>推动单元测试覆盖率从 40% 提升至 78%，并建立 CI 流水线。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <h4>前端开发实习生</h4>
+                            <span class="company">美团 · 到店事业群</span>
+                            <span class="date">2019 – 2020</span>
+                        </div>
+                        <div class="exp-desc">
+                            <p>参与大众点评商家端 H5 页面开发，优化移动端体验。</p>
+                            <ul>
+                                <li>使用 Vue.js 重构商家入驻流程，表单提交成功率提升 15%。</li>
+                                <li>实现组件库按需加载，首屏加载时间降低 28%。</li>
+                                <li>参与设计系统建设，维护 40+ 通用 UI 组件。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 个人项目 -->
+                <section class="section">
+                    <div class="section-title">
+                        <i class="fas fa-folder-open"></i> 个人项目
+                    </div>
+
+                    <div class="exp-item" style="margin-bottom:16px;">
+                        <div class="exp-header">
+                            <h4>TaskFlow · 轻量级任务管理</h4>
+                            <span class="date">开源</span>
+                        </div>
+                        <div class="exp-desc">
+                            <p>基于 Next.js + Tailwind + Prisma 构建的全栈任务看板，支持拖拽、标签过滤。</p>
+                            <ul>
+                                <li>使用 NextAuth 实现 GitHub OAuth 登录，部署于 Vercel + Supabase。</li>
+                                <li>累计获得 320+ GitHub Star，被多位开发者 fork 使用。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <h4>AI 智能简历解析器</h4>
+                            <span class="date">2023</span>
+                        </div>
+                        <div class="exp-desc">
+                            <p>利用 Python + Spacy + FastAPI 提取简历关键信息，生成结构化 JSON。</p>
+                            <ul>
+                                <li>支持 PDF / DOCX 解析，准确率达到 92%。</li>
+                                <li>封装为 RESTful API，已用于内部招聘系统。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 教育背景 -->
+                <section class="section">
+                    <div class="section-title">
+                        <i class="fas fa-graduation-cap"></i> 教育背景
+                    </div>
+                    <div class="edu-item">
+                        <h4>计算机科学与技术 硕士</h4>
+                        <div class="meta">
+                            <span><i class="fas fa-university"></i> 北京大学</span>
+                            <span><i class="fas fa-calendar-alt"></i> 2017 – 2020</span>
+                        </div>
+                        <p>研究方向：分布式系统 ·  GPA 3.8/4.0</p>
+                    </div>
+                    <div class="edu-item">
+                        <h4>软件工程 学士</h4>
+                        <div class="meta">
+                            <span><i class="fas fa-university"></i> 南京大学</span>
+                            <span><i class="fas fa-calendar-alt"></i> 2013 – 2017</span>
+                        </div>
+                        <p>优秀毕业生 ·  ACM 程序设计竞赛银牌</p>
+                    </div>
+                </section>
+
+                <!-- 语言 & 证书 -->
+                <section class="section">
+                    <div class="section-title">
+                        <i class="fas fa-language"></i> 语言 &amp; 证书
+                    </div>
+                    <div class="lang-item">
+                        <span>中文</span>
+                        <span>母语</span>
+                    </div>
+                    <div class="lang-item">
+                        <span>英语</span>
+                        <span>专业工作水平 (IELTS 7.5)</span>
+                    </div>
+                    <div class="lang-item">
+                        <span>日语</span>
+                        <span>日常会话 (N3)</span>
+                    </div>
+                    <div style="margin-top:14px; font-size:0.9rem; color:#334155; line-height:1.7;">
+                        <p><i class="fas fa-check-circle" style="color:#1e293b; width:1.2rem;"></i> AWS Certified Developer – Associate</p>
+                        <p><i class="fas fa-check-circle" style="color:#1e293b; width:1.2rem;"></i> 开源贡献者 (Vue.js 社区)</p>
+                        <p><i class="fas fa-check-circle" style="color:#1e293b; width:1.2rem;"></i> 摄影 · 户外徒步</p>
+                    </div>
+                </section>
+
+            </div>
+            <!-- /single-col -->
+
+        </div>
+        <!-- /resume-content -->
+
+    </div>
+    <!-- /resume-wrapper -->
+
+    <!-- ===== JavaScript: 导出 PDF ===== -->
+    <script>
+        (function() {
+            const exportBtn = document.getElementById('exportPdfBtn');
+            if (!exportBtn) return;
+
+            exportBtn.addEventListener('click', function() {
+                window.print();
+            });
+        })();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "@jc/resume-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A4 resume HTML renderer. Consumes JSON Resume (incl. JobCopilot toJsonResume export) and the extended projects/skillGroups shape.",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs data/example-resume.json dist/resume.html",
+    "check-a4": "node check-a4.mjs",
+    "test": "node test-compat.mjs"
+  }
+}

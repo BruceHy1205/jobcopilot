@@ -11,7 +11,9 @@
     "eval": "vitest run --config vitest.eval.config.ts",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
-    "zip": "pnpm --filter @jc/ext zip"
+    "zip": "pnpm --filter @jc/ext zip",
+    "resume:render": "node packages/resume-template/render.mjs",
+    "resume:test": "node packages/resume-template/test-compat.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
